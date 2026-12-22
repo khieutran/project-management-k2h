@@ -5,16 +5,16 @@
   grid-template-columns: minmax(0, 55fr) minmax(420px, 45fr);
   align-items: stretch;
   place-items: stretch;
-  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
   padding: 0;
   background: #f8f8f5;
 }
 
 .auth-scene {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 650px;
+  position: relative;
+  height: 100%;
+  min-height: 0;
   background: #c5c2bb url('../assets/cargoyard/yard-auth-overview.webp') center / cover no-repeat;
 }
 
@@ -24,8 +24,10 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  min-height: 100svh;
-  padding: 3rem clamp(1.5rem, 4vw, 5rem) 1.4rem;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2rem clamp(1.5rem, 4vw, 5rem) 1rem;
   background: #f8f8f5;
 }
 
@@ -91,15 +93,15 @@
 .auth-page .primary-button { min-height: 3rem; border-color: var(--auth-orange); border-radius: .65rem; background: var(--auth-orange); }
 .auth-page .primary-button:hover:not(:disabled) { background: #c94b20; }
 .auth-page .primary-button:focus-visible, .auth-page .auth-footer a:focus-visible { outline-color: rgb(230 91 42 / 35%); }
-.auth-page .auth-footer { margin-top: 1.65rem; }
+.auth-page .auth-footer { margin-top: 1.25rem; }
 .auth-page .auth-footer a { color: var(--auth-orange); }
-.auth-panel__footnote { width: min(100%, 440px); margin: auto 0 0; padding-top: 2rem; color: #9aa5ad; font-size: .72rem; text-align: center; }
+.auth-panel__footnote { width: min(100%, 440px); margin: auto 0 0; padding-top: 1rem; color: #9aa5ad; font-size: .72rem; text-align: center; }
 .auth-panel__footnote span { padding: 0 .35rem; }
 
 @media (max-width: 900px) {
-  .auth-page { grid-template-columns: 1fr; }
+  .auth-page { grid-template-columns: 1fr; height: auto; min-height: 100svh; overflow: visible; }
   .auth-scene { position: relative; height: 240px; min-height: 0; background-position: center 28%; }
-  .auth-panel { min-height: auto; padding: 2.5rem 1.5rem 1.5rem; }
+  .auth-panel { height: auto; min-height: auto; overflow: visible; padding: 2.5rem 1.5rem 1.5rem; }
   .auth-panel__footnote { padding-top: 3rem; }
 }
 
